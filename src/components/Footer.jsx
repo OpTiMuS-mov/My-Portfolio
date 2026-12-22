@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Box, Typography, Container, IconButton } from '@mui/material';
@@ -11,12 +10,6 @@ import GitHubIcon from '@mui/icons-material/GitHub';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const BatSymbolFooter = () => (
-  <svg width="24" height="12" viewBox="0 0 100 50" fill="#FBBF24" xmlns="http://www.w3.org/2000/svg">
-    <path d="M50 0C50 0 47 8 42 12C37 16 32 17 27 16C22 15 18 13 14 12C10 11 7 11 5 12C3 13 2 15 2 15C2 15 3 18 6 21C9 24 12 25 14 24C12 27 9 31 6 35C6 35 10 33 15 30C18 28 21 26 24 25C27 24 30 24 33 25C36 26 39 28 42 31C45 34 48 38 50 42C52 38 55 34 58 31C61 28 64 26 67 25C70 24 73 24 76 25C79 26 82 28 85 30C90 33 94 35 94 35C91 31 88 27 86 24C88 25 91 24 94 21C97 18 98 15 98 15C98 15 97 13 95 12C93 11 90 11 86 12C82 13 78 15 73 16C68 17 63 16 58 12C53 8 50 0 50 0Z"/>
-  </svg>
-);
-
 export default function Footer() {
   const footerRef = useRef(null);
   const contentRef = useRef(null);
@@ -27,7 +20,7 @@ export default function Footer() {
         { opacity: 0, y: 30, clipPath: 'inset(100% 0 0 0)' },
         { opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)', duration: 0.7, ease: 'power3.out',
           scrollTrigger: { trigger: footerRef.current, start: 'top 90%', toggleActions: 'play none none none' } }
-        );
+      );
     }, footerRef);
     return () => ctx.revert();
   }, []);
@@ -37,22 +30,24 @@ export default function Footer() {
   };
 
   const socialBtnSx = {
-    width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center',
-    border: '1px solid #2A2A2A', borderRadius: 1, color: '#94A3B8',
+    width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center',
+    border: '1px solid rgba(251,191,36,0.2)', borderRadius: 0, color: '#94A3B8',
+    background: 'rgba(20,20,20,0.5)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
     textDecoration: 'none', transition: 'all 0.3s ease',
-    '&:hover': { borderColor: '#FBBF24', color: '#FBBF24' },
+    '&:hover': { borderColor: '#FBBF24', color: '#FBBF24', background: 'rgba(251,191,36,0.1)', transform: 'translateY(-4px) scale(1.1)', boxShadow: '0 8px 24px rgba(251,191,36,0.2)' },
   };
 
   return (
-    <footer ref={footerRef} sx={{ background: '#0A0A0A', borderTop: '1px solid #2A2A2A', py: 4, px: 2 }}>
+    <footer ref={footerRef} sx={{ background: 'rgba(10,10,10,0.9)', backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)', borderTop: '1px solid rgba(251,191,36,0.1)', py: 4, px: 2, position: 'relative' }}>
+      <Box sx={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, #FBBF24, transparent)', opacity: 0.5 }} />
       <Container maxWidth="lg">
         <Box ref={contentRef} sx={{ opacity: 0 }}>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 2 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <BatSymbolFooter />
+              
               <Box>
                 <Typography sx={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: '1.1rem' }}>
-                  <span style={{ color: '#FBBF24' }}>&lt;</span>Avinash<span style={{ color: '#FBBF24' }}>/&gt;</span>
+                  <span style={{ color: '#FBBF24' }}>{'<'}</span>Avinash<span style={{ color: '#FBBF24' }}>{'>'}</span>
                 </Typography>
                 <Typography variant="body2" color="text.disabled" sx={{ mt: 0.5 }}>Building the future, one line of code at a time.</Typography>
               </Box>
@@ -63,6 +58,7 @@ export default function Footer() {
                 size="small" sx={socialBtnSx}
                 onMouseEnter={(e) => handleBtnHover(e.currentTarget, true)}
                 onMouseLeave={(e) => handleBtnHover(e.currentTarget, false)}
+                aria-label="GitHub"
               >
                 <GitHubIcon fontSize="small" />
               </IconButton>
@@ -71,6 +67,7 @@ export default function Footer() {
                 size="small" sx={socialBtnSx}
                 onMouseEnter={(e) => handleBtnHover(e.currentTarget, true)}
                 onMouseLeave={(e) => handleBtnHover(e.currentTarget, false)}
+                aria-label="LinkedIn"
               >
                 <LinkedInIcon fontSize="small" />
               </IconButton>
@@ -79,21 +76,23 @@ export default function Footer() {
                 size="small" sx={socialBtnSx}
                 onMouseEnter={(e) => handleBtnHover(e.currentTarget, true)}
                 onMouseLeave={(e) => handleBtnHover(e.currentTarget, false)}
+                aria-label="Email"
               >
                 <EmailIcon fontSize="small" />
               </IconButton>
             </Box>
           </Box>
 
-          <Box sx={{ borderTop: '1px solid #2A2A2A', pt: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Box sx={{ borderTop: '1px solid rgba(251,191,36,0.1)', pt: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
             <Typography variant="body2" color="text.disabled" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
               Made with <FavoriteBorderIcon sx={{ color: '#DC2626', fontSize: 14 }} /> by Avinash Kotarya
             </Typography>
             <IconButton
-              component={Link} to="/"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               size="small" sx={socialBtnSx}
               onMouseEnter={(e) => handleBtnHover(e.currentTarget, true)}
               onMouseLeave={(e) => handleBtnHover(e.currentTarget, false)}
+              aria-label="Back to top"
             >
               <KeyboardArrowUpIcon fontSize="small" />
             </IconButton>

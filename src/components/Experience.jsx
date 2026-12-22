@@ -12,28 +12,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 const experiences = [
   {
-    title: 'Video Editor',
-    company: 'Netryx Club, IPS Academy',
-    location: 'Indore, MP',
-    period: '2024 – Present',
-    type: 'Club',
-    typeColor: '#16a34a',
-    icon: <VideoCameraBackIcon />,
-    description: 'Creating and editing promotional videos, event coverage, and social media content for the college club. Managing video production workflow from concept to final output.',
-    skills: ['Video Editing', 'Adobe Premiere Pro', 'After Effects', 'Content Creation'],
-  },
-  {
-    title: 'Freelance Security Consultant',
-    company: 'Self-Employed',
-    location: 'Remote',
-    period: '2024 – Present',
-    type: 'Freelance',
-    typeColor: '#F59E0B',
-    icon: <RocketLaunchIcon />,
-    description: 'Providing cybersecurity consultation and penetration testing services to small businesses. Conducting security audits and vulnerability assessments.',
-    skills: ['OSINT', 'Network Security', 'Python', 'Kali Linux'],
-  },
-  {
     title: 'VAPT Analyst',
     company: 'Cybergrow',
     location: 'Indore, MP',
@@ -55,6 +33,28 @@ const experiences = [
     description: 'Conducted vulnerability assessments and penetration testing for client applications. Identified critical security flaws and provided remediation recommendations.',
     skills: ['VAPT', 'Burp Suite', 'Nmap', 'Report Writing'],
   },
+  {
+    title: 'Freelance Security Consultant',
+    company: 'Self-Employed',
+    location: 'Remote',
+    period: '2024 – Present',
+    type: 'Freelance',
+    typeColor: '#F59E0B',
+    icon: <RocketLaunchIcon />,
+    description: 'Providing cybersecurity consultation and penetration testing services to small businesses. Conducting security audits and vulnerability assessments.',
+    skills: ['OSINT', 'Network Security', 'Python', 'Kali Linux'],
+  },
+  {
+    title: 'Video Editor',
+    company: 'Netryx Club, IPS Academy',
+    location: 'Indore, MP',
+    period: '2024 – Present',
+    type: 'Club Leadership',
+    typeColor: '#16a34a',
+    icon: <VideoCameraBackIcon />,
+    description: 'Creating and editing promotional videos, event coverage, and social media content for the college club. Managing video production workflow from concept to final output.',
+    skills: ['Video Editing', 'Adobe Premiere Pro', 'After Effects', 'Content Creation'],
+  },
 ];
 
 export default function Experience() {
@@ -64,6 +64,7 @@ export default function Experience() {
   const rightCardsRef = useRef([]);
   const centerLineRef = useRef(null);
   const dotRefs = useRef([]);
+  const connectorRefs = useRef([]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -101,22 +102,38 @@ export default function Experience() {
             scrollTrigger: { trigger: sectionRef.current, start: 'top 70%', toggleActions: 'play none none none' } }
         );
       });
+      connectorRefs.current.forEach((connector, i) => {
+        if (!connector) return;
+        gsap.fromTo(connector,
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.6, delay: 0.4 + i * 0.15, ease: 'power3.out',
+            scrollTrigger: { trigger: sectionRef.current, start: 'top 70%', toggleActions: 'play none none none' } }
+        );
+      });
     }, sectionRef);
     return () => ctx.revert();
   }, []);
 
   const handleCardHover = (el, enter) => {
-    gsap.to(el, { y: enter ? -6 : 0, boxShadow: enter ? '0 10px 30px rgba(251,191,36,0.1)' : 'none', duration: 0.3, ease: 'power2.out' });
+    gsap.to(el, { y: enter ? -6 : 0, boxShadow: enter ? '0 12px 40px rgba(251,191,36,0.1)' : 'none', duration: 0.3, ease: 'power2.out' });
   };
 
   return (
-    <Box ref={sectionRef} id="experience" sx={{ py: 8, px: 2, background: '#0A0A0A', overflow: 'hidden' }}>
+    <Box ref={sectionRef} id="experience" sx={{ py: { xs: 6, lg: 10 }, px: 2, background: 'transparent', position: 'relative', overflow: 'hidden' }}>
+      <Box sx={{ position: 'absolute', inset: 0, zIndex: -1, pointerEvents: 'none' }}>
+        <Box sx={{ position: 'absolute', top: '10%', left: '5%', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(251,191,36,0.02) 0%, transparent 70%)', filter: 'blur(80px)' }} />
+        <Box sx={{ position: 'absolute', bottom: '10%', right: '5%', width: 300, height: 300, borderRadius: '50%', background: 'radial-gradient(circle, rgba(139,92,246,0.02) 0%, transparent 70%)', filter: 'blur(80px)' }} />
+      </Box>
+      
       <Container maxWidth="lg">
         <Box ref={headerRef} sx={{ textAlign: 'center', mb: 6, opacity: 0 }}>
           <Typography variant="caption" sx={{ color: '#FBBF24', textTransform: 'uppercase', letterSpacing: 3, fontFamily: "'JetBrains Mono', monospace" }}>Experience</Typography>
-          <Typography variant="h2" sx={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: { xs: '2rem', md: '3.2rem' }, letterSpacing: 3 }}>
+          <Typography variant="h2" sx={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: { xs: '2rem', md: '3.2rem' }, letterSpacing: '-0.02em', lineHeight: 1.2 }}>
             Professional{' '}
-            <Box component="span" sx={{ background: 'linear-gradient(135deg, #FBBF24, #F59E0B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>journey</Box>
+            <Box component="span" sx={{ background: 'linear-gradient(135deg, #FBBF24, #F59E0B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>journey</Box>
+          </Typography>
+          <Typography variant="body1" color="text.secondary" sx={{ mt: 2, maxWidth: 600, mx: 'auto' }}>
+            My path through cybersecurity, development, and creative roles — each experience shaping my technical perspective.
           </Typography>
         </Box>
 
@@ -150,18 +167,20 @@ export default function Experience() {
                       position: 'absolute',
                       left: '50%',
                       transform: 'translateX(-50%)',
-                      width: 16,
-                      height: 16,
+                      width: 18,
+                      height: 18,
                       borderRadius: '50%',
                       background: exp.typeColor,
-                      border: '3px solid #0A0A0A',
+                      border: '4px solid #0A0A0A',
                       zIndex: 2,
                       display: { xs: 'none', md: 'block' },
-                      boxShadow: `0 0 12px ${exp.typeColor}60`,
+                      boxShadow: `0 0 16px ${exp.typeColor}80, 0 0 0 2px ${exp.typeColor}40`,
+                      transition: 'all 0.3s ease',
                     }}
                   />
 
                   <Box
+                    ref={(el) => (connectorRefs.current[i] = el)}
                     sx={{
                       position: 'absolute',
                       top: '50%',
@@ -169,6 +188,7 @@ export default function Experience() {
                       background: `linear-gradient(${isLeft ? '270deg' : '90deg'}, ${exp.typeColor}80, transparent)`,
                       zIndex: 1,
                       display: { xs: 'none', md: 'block' },
+                      transformOrigin: isLeft ? 'right' : 'left',
                       ...(isLeft
                         ? { right: '50%', width: 'calc(5% + 12px)', transform: 'translateY(-50%)' }
                         : { left: '50%', width: 'calc(5% + 12px)', transform: 'translateY(-50%)' }
@@ -182,6 +202,8 @@ export default function Experience() {
                     mr: { xs: 0, md: isLeft ? 'auto' : 0 },
                     pr: { xs: 0, md: isLeft ? 6 : 0 },
                     pl: { xs: 0, md: isLeft ? 0 : 6 },
+                    display: 'flex',
+                    justifyContent: { xs: 'center', md: isLeft ? 'flex-end' : 'flex-start' },
                   }}>
                     <Card
                       ref={(el) => {
@@ -190,25 +212,53 @@ export default function Experience() {
                       }}
                       sx={{
                         p: 3,
-                        borderTop: `4px solid ${exp.typeColor}`,
+                        width: '100%',
+                        maxWidth: '100%',
+                        borderLeft: isLeft ? `4px solid ${exp.typeColor}` : 'none',
+                        borderRight: isLeft ? 'none' : `4px solid ${exp.typeColor}`,
+                        borderTop: 'none',
+                        borderBottom: 'none',
                         opacity: 0,
                         cursor: 'default',
-                        background: '#141414',
-                        '&:hover': { borderColor: exp.typeColor },
+                        background: 'rgba(20,20,20,0.7)',
+                        backdropFilter: 'blur(16px)',
+                        WebkitBackdropFilter: 'blur(16px)',
+                        borderRadius: 0,
+                        borderColor: 'rgba(251,191,36,0.15)',
+                        boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
+                        transition: 'all 0.3s ease',
+                        position: 'relative',
+                        '&::before': {
+                          content: '""',
+                          position: 'absolute',
+                          top: 0,
+                          left: isLeft ? 0 : 'auto',
+                          right: isLeft ? 'auto' : 0,
+                          width: 4,
+                          height: '100%',
+                          background: `linear-gradient(180deg, ${exp.typeColor}, ${exp.typeColor}80)`,
+                          opacity: 0,
+                          transition: 'opacity 0.3s ease',
+                        },
+                        '&:hover::before': { opacity: 1 },
+                        '&:hover': { 
+                          borderColor: exp.typeColor,
+                          boxShadow: `0 12px 48px rgba(0,0,0,0.5), 0 0 0 1px ${exp.typeColor}30`,
+                        },
                       }}
                       onMouseEnter={(e) => handleCardHover(e.currentTarget, true)}
                       onMouseLeave={(e) => handleCardHover(e.currentTarget, false)}
                     >
                       <Box sx={{ display: 'flex', gap: 2, alignItems: 'flex-start', mb: 2 }}>
-                        <Box sx={{ width: 48, height: 48, borderRadius: 1, background: `${exp.typeColor}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: exp.typeColor, flexShrink: 0 }}>
+                        <Box sx={{ width: 52, height: 52, borderRadius: 0, background: `${exp.typeColor}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: exp.typeColor, flexShrink: 0 }}>
                           {exp.icon}
                         </Box>
-                        <Box sx={{ flex: 1 }}>
+                        <Box sx={{ flex: 1, minWidth: 0 }}>
                           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
-                            <Typography variant="h6" sx={{ fontSize: '1.05rem', color: '#F8FAFC' }}>{exp.title}</Typography>
-                            <Chip label={exp.type} size="small" sx={{ height: 20, fontSize: '0.7rem', background: `${exp.typeColor}20`, color: exp.typeColor }} />
+                            <Typography variant="h6" sx={{ fontSize: '1.1rem', color: '#F8FAFC', fontFamily: "'Space Grotesk', sans-serif" }}>{exp.title}</Typography>
+                            <Chip label={exp.type} size="small" sx={{ height: 22, fontSize: '0.65rem', background: `${exp.typeColor}20`, color: exp.typeColor, fontWeight: 600, fontFamily: "'JetBrains Mono', monospace" }} />
                           </Box>
-                          <Typography variant="body2" sx={{ color: '#94A3B8' }}>{exp.company} · {exp.location}</Typography>
+                          <Typography variant="body2" sx={{ color: '#94A3B8', mt: 0.5 }}>{exp.company} · {exp.location}</Typography>
                         </Box>
                       </Box>
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.5 }}>
@@ -216,9 +266,9 @@ export default function Experience() {
                         <Typography variant="caption" sx={{ fontFamily: "'JetBrains Mono', monospace", color: '#64748B' }}>{exp.period}</Typography>
                       </Box>
                       <Typography variant="body2" sx={{ lineHeight: 1.7, mb: 2, color: '#CBD5E1' }}>{exp.description}</Typography>
-                      <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+                      <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap' }}>
                         {exp.skills.map((skill) => (
-                          <Chip key={skill} label={skill} size="small" sx={{ background: '#0A0A0A', color: '#94A3B8', fontSize: '0.75rem', border: '1px solid #2A2A2A' }} />
+                          <Chip key={skill} label={skill} size="small" sx={{ background: 'rgba(20,20,20,0.5)', color: '#94A3B8', fontSize: '0.7rem', border: '1px solid rgba(251,191,36,0.15)', fontWeight: 500, fontFamily: "'JetBrains Mono', monospace" }} />
                         ))}
                       </Box>
                     </Card>

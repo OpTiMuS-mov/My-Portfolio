@@ -9,19 +9,15 @@ import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import EmailIcon from '@mui/icons-material/Email';
-
-const BatSymbol = () => (
-  <svg width="32" height="16" viewBox="0 0 100 50" fill="#FBBF24" xmlns="http://www.w3.org/2000/svg">
-    <path d="M50 0C50 0 47 8 42 12C37 16 32 17 27 16C22 15 18 13 14 12C10 11 7 11 5 12C3 13 2 15 2 15C2 15 3 18 6 21C9 24 12 25 14 24C12 27 9 31 6 35C6 35 10 33 15 30C18 28 21 26 24 25C27 24 30 24 33 25C36 26 39 28 42 31C45 34 48 38 50 42C52 38 55 34 58 31C61 28 64 26 67 25C70 24 73 24 76 25C79 26 82 28 85 30C90 33 94 35 94 35C91 31 88 27 86 24C88 25 91 24 94 21C97 18 98 15 98 15C98 15 97 13 95 12C93 11 90 11 86 12C82 13 78 15 73 16C68 17 63 16 58 12C53 8 50 0 50 0Z"/>
-  </svg>
-);
+import GitHubIcon from '@mui/icons-material/GitHub';
 
 const navLinks = [
   { name: 'Home', path: '/' },
+  { name: 'About', path: '/about' },
   { name: 'Skills', path: '/skills' },
-  { name: 'Education', path: '/education' },
-  { name: 'Experience', path: '/experience' },
   { name: 'Projects', path: '/projects' },
+  { name: 'Experience', path: '/experience' },
+  { name: 'Education', path: '/education' },
   { name: 'Contact', path: '/contact' },
 ];
 
@@ -30,17 +26,27 @@ export default function Navbar() {
   const location = useLocation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-  const scrolled = useScrollTrigger({ disableHysteresis: true, threshold: 50 });
+  const scrolled = useScrollTrigger({ disableHysteresis: true, threshold: 30 });
   const navLinksRef = useRef([]);
-
+  const indicatorRef = useRef(null);
   const activePath = location.pathname;
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) setMobileOpen(false);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     const cleanups = [];
-    navLinksRef.current.forEach((el) => {
+    navLinksRef.current.forEach((el, i) => {
       if (!el) return;
       const handleEnter = () => gsap.to(el, { y: -2, color: '#FBBF24', duration: 0.25, ease: 'power2.out' });
-      const handleLeave = () => gsap.to(el, { y: 0, color: '#94A3B8', duration: 0.25, ease: 'power2.out' });
+      const handleLeave = () => {
+        const highlightActive = navLinks[i].name === 'Home' ? activePath === '/' : activePath === navLinks[i].path;
+        gsap.to(el, { y: 0, color: highlightActive ? '#FBBF24' : '#94A3B8', duration: 0.25, ease: 'power2.out' });
+      };
       el.addEventListener('mouseenter', handleEnter);
       el.addEventListener('mouseleave', handleLeave);
       cleanups.push(() => {
@@ -49,45 +55,85 @@ export default function Navbar() {
       });
     });
     return () => cleanups.forEach((fn) => fn());
-  }, [isMobile]);
+  }, [activePath, isMobile]);
+
+  useEffect(() => {
+    if (indicatorRef.current && !isMobile) {
+      const activeIndex = navLinks.findIndex(link => 
+        link.name === 'Home' ? activePath === '/' : activePath === link.path
+      );
+      if (activeIndex !== -1) {
+        const activeEl = navLinksRef.current[activeIndex];
+        if (activeEl) {
+          const rect = activeEl.getBoundingClientRect();
+          const containerRect = activeEl.parentElement?.getBoundingClientRect();
+          if (containerRect) {
+            gsap.to(indicatorRef.current, {
+              x: rect.left - containerRect.left,
+              width: rect.width,
+              opacity: 1,
+              duration: 0.4,
+              ease: 'power3.out',
+            });
+          }
+        }
+      }
+    }
+  }, [activePath, isMobile]);
 
   return (
     <>
       <AppBar
         position="fixed"
-        elevation={scrolled ? 1 : 0}
+        elevation={0}
         sx={{
-          background: scrolled ? 'rgba(10,10,10,0.97)' : 'rgba(10,10,10,0.85)',
-          backdropFilter: 'blur(16px)',
-          borderBottom: scrolled ? '1px solid #2A2A2A' : '1px solid transparent',
+          background: scrolled ? 'rgba(10,10,10,0.85)' : 'rgba(10,10,10,0.6)',
+          backdropFilter: 'blur(24px)',
+          WebkitBackdropFilter: 'blur(24px)',
+          borderBottom: scrolled ? '1px solid rgba(251,191,36,0.15)' : '1px solid transparent',
+          boxShadow: scrolled ? '0 4px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(251,191,36,0.05)' : 'none',
           transition: 'all 0.3s ease',
+          zIndex: 1100,
         }}
       >
-        <Container maxWidth="lg">
-          <Toolbar sx={{ justifyContent: 'space-between', px: 0 }}>
+        <Container maxWidth="xl">
+          <Toolbar sx={{ justifyContent: 'space-between', px: 0, minHeight: 64 }}>
             <Link
               to="/"
               style={{
                 fontFamily: "'JetBrains Mono', monospace",
                 fontWeight: 700,
-                fontSize: '1.2rem',
+                fontSize: '1.1rem',
                 color: '#F8FAFC',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 8,
                 textDecoration: 'none',
               }}
+              aria-label="Go to homepage"
             >
-              <Box sx={{ filter: 'drop-shadow(0 0 8px rgba(251,191,36,0.4))', display: 'flex' }}>
-                <BatSymbol />
-              </Box>
-              <span style={{ color: '#FBBF24' }}>&lt;</span>
+              <Box sx={{ display: 'flex' }}></Box>
+              <span style={{ color: '#FBBF24' }}>{'<'}</span>
               OptimumXRecon
-              <span style={{ color: '#FBBF24' }}>/&gt;</span>
+              <span style={{ color: '#FBBF24' }}>{'>'}</span>
             </Link>
 
             {!isMobile && (
-              <Box sx={{ display: 'flex', gap: 2.5, alignItems: 'center' }}>
+              <Box sx={{ display: 'flex', gap: 0.5, alignItems: 'center', position: 'relative' }}>
+                <Box
+                  ref={indicatorRef}
+                  sx={{
+                    position: 'absolute',
+                    bottom: 0,
+                    height: 3,
+                    borderRadius: '3px 3px 0 0',
+                    background: 'linear-gradient(90deg, #FBBF24, #F59E0B)',
+                    boxShadow: '0 0 12px rgba(251,191,36,0.6), 0 0 24px rgba(251,191,36,0.3)',
+                    opacity: 0,
+                    zIndex: 1,
+                    transition: 'none',
+                  }}
+                />
                 {navLinks.map((link, i) => {
                   const highlightActive = link.name === 'Home' ? activePath === '/' :
                     activePath === link.path;
@@ -99,35 +145,51 @@ export default function Navbar() {
                       ref={(el) => (navLinksRef.current[i] = el)}
                       style={{
                         position: 'relative',
+                        zIndex: 2,
                         fontWeight: highlightActive ? 600 : 500,
                         color: highlightActive ? '#FBBF24' : '#94A3B8',
                         textDecoration: 'none',
                         fontSize: '0.875rem',
+                        padding: '10px 16px',
+                        borderRadius: '8px 8px 0 0',
+                        transition: 'color 0.2s ease',
                       }}
+                      aria-current={highlightActive ? 'page' : undefined}
                     >
                       {link.name}
-                      {highlightActive && (
-                        <span
-                          style={{
-                            position: 'absolute',
-                            bottom: -4,
-                            left: 0,
-                            right: 0,
-                            height: 2,
-                            background: '#FBBF24',
-                            borderRadius: 1,
-                            boxShadow: '0 0 8px rgba(251,191,36,0.5)',
-                          }}
-                        />
-                      )}
                     </Link>
                   );
                 })}
-                <Box sx={{ display: 'flex', gap: 1, ml: 1 }}>
-                  <IconButton component="a" href="https://linkedin.com/in/avinash-kotarya-0a37b1331" target="_blank" size="small" sx={{ color: '#94A3B8', '&:hover': { color: '#FBBF24' } }}>
+                <Box sx={{ display: 'flex', gap: 0.5, ml: 1 }}>
+                  <IconButton
+                    component="a"
+                    href="https://github.com/OpTiMuS-mov"
+                    target="_blank"
+                    rel="noreferrer"
+                    size="small"
+                    sx={{ color: '#94A3B8', '&:hover': { color: '#FBBF24', background: 'rgba(251,191,36,0.1)' } }}
+                    aria-label="GitHub"
+                  >
+                    <GitHubIcon fontSize="small" />
+                  </IconButton>
+                  <IconButton
+                    component="a"
+                    href="https://linkedin.com/in/avinash-kotarya-0a37b1331"
+                    target="_blank"
+                    rel="noreferrer"
+                    size="small"
+                    sx={{ color: '#94A3B8', '&:hover': { color: '#FBBF24', background: 'rgba(251,191,36,0.1)' } }}
+                    aria-label="LinkedIn"
+                  >
                     <LinkedInIcon fontSize="small" />
                   </IconButton>
-                  <IconButton component="a" href="mailto:avinashkotarya@email.com" size="small" sx={{ color: '#94A3B8', '&:hover': { color: '#FBBF24' } }}>
+                  <IconButton
+                    component="a"
+                    href="mailto:avinashkotarya@email.com"
+                    size="small"
+                    sx={{ color: '#94A3B8', '&:hover': { color: '#FBBF24', background: 'rgba(251,191,36,0.1)' } }}
+                    aria-label="Email"
+                  >
                     <EmailIcon fontSize="small" />
                   </IconButton>
                 </Box>
@@ -135,7 +197,12 @@ export default function Navbar() {
             )}
 
             {isMobile && (
-              <IconButton onClick={() => setMobileOpen(true)} sx={{ color: 'text.primary' }}>
+              <IconButton
+                onClick={() => setMobileOpen(true)}
+                sx={{ color: 'text.primary', '&:hover': { background: 'rgba(251,191,36,0.1)' } }}
+                aria-label="Open menu"
+                aria-expanded={mobileOpen}
+              >
                 <MenuIcon />
               </IconButton>
             )}
@@ -143,17 +210,35 @@ export default function Navbar() {
         </Container>
       </AppBar>
 
-      <Drawer anchor="right" open={mobileOpen} onClose={() => setMobileOpen(false)}
-        PaperProps={{ sx: { background: '#0A0A0A', borderLeft: '1px solid #2A2A2A' } }}>
-        <Box sx={{ width: 260, p: 2 }}>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+      <Drawer
+        anchor="right"
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        slotProps={{
+          paper: {
+            sx: {
+              background: 'rgba(10,10,10,0.95)',
+              backdropFilter: 'blur(24px)',
+              WebkitBackdropFilter: 'blur(24px)',
+              borderLeft: '1px solid rgba(251,191,36,0.15)',
+              boxShadow: '-16px 0 48px rgba(0,0,0,0.5)',
+            }
+          }
+        }}
+        ModalProps={{
+          keepMounted: true,
+        }}
+      >
+        <Box sx={{ width: 280, p: 3, display: 'flex', flexDirection: 'column', height: '100%' }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <BatSymbol />
               <Typography sx={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700 }}>
-                <span style={{ color: '#FBBF24' }}>&lt;</span>OptimumXRecon<span style={{ color: '#FBBF24' }}>/&gt;</span>
+                <span style={{ color: '#FBBF24' }}>{'<'}</span>OptimumXRecon<span style={{ color: '#FBBF24' }}>{'>'}</span>
               </Typography>
             </Box>
-            <IconButton onClick={() => setMobileOpen(false)}><CloseIcon /></IconButton>
+            <IconButton onClick={() => setMobileOpen(false)} sx={{ '&:hover': { background: 'rgba(251,191,36,0.1)' } }}>
+              <CloseIcon />
+            </IconButton>
           </Box>
           <List>
             {navLinks.map((link) => {
@@ -167,8 +252,12 @@ export default function Navbar() {
                   to={link.path}
                   onClick={() => setMobileOpen(false)}
                   sx={{
-                    borderRadius: 1, mb: 0.5, textDecoration: 'none',
-                    '&:hover': { background: 'rgba(251,191,36,0.05)' },
+                    borderRadius: 0,
+                    mb: 1,
+                    textDecoration: 'none',
+                    px: 2,
+                    py: 1.5,
+                    '&:hover': { background: 'rgba(251,191,36,0.08)' },
                   }}
                 >
                   <ListItemText
@@ -182,6 +271,44 @@ export default function Navbar() {
               );
             })}
           </List>
+          <Box sx={{ mt: 'auto', pt: 3, borderTop: '1px solid rgba(251,191,36,0.1)' }}>
+            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2, textTransform: 'uppercase', letterSpacing: 2 }}>
+              Connect
+            </Typography>
+            <Box sx={{ display: 'flex', gap: 1 }}>
+              <IconButton
+                component="a"
+                href="https://github.com/OpTiMuS-mov"
+                target="_blank"
+                rel="noreferrer"
+                size="small"
+                sx={{ color: '#94A3B8', '&:hover': { color: '#FBBF24', background: 'rgba(251,191,36,0.1)' } }}
+                aria-label="GitHub"
+              >
+                <GitHubIcon fontSize="small" />
+              </IconButton>
+              <IconButton
+                component="a"
+                href="https://linkedin.com/in/avinash-kotarya-0a37b1331"
+                target="_blank"
+                rel="noreferrer"
+                size="small"
+                sx={{ color: '#94A3B8', '&:hover': { color: '#FBBF24', background: 'rgba(251,191,36,0.1)' } }}
+                aria-label="LinkedIn"
+              >
+                <LinkedInIcon fontSize="small" />
+              </IconButton>
+              <IconButton
+                component="a"
+                href="mailto:avinashkotarya@email.com"
+                size="small"
+                sx={{ color: '#94A3B8', '&:hover': { color: '#FBBF24', background: 'rgba(251,191,36,0.1)' } }}
+                aria-label="Email"
+              >
+                <EmailIcon fontSize="small" />
+              </IconButton>
+            </Box>
+          </Box>
         </Box>
       </Drawer>
     </>

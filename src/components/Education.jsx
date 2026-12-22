@@ -12,6 +12,7 @@ import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import PsychologyIcon from '@mui/icons-material/Psychology';
 import ChatIcon from '@mui/icons-material/Chat';
 import BuildIcon from '@mui/icons-material/Build';
+import SchoolIcon from '@mui/icons-material/School';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,14 +27,14 @@ const certIcons = {
 };
 
 const certifications = [
-  { title: 'C++ Training', issuer: 'Spoken Tutorial, EduPyramids, SINE, IIT Bombay', colorKey: 'Cpp' },
-  { title: 'Java Training', issuer: 'Spoken Tutorial, EduPyramids, SINE, IIT Bombay', colorKey: 'Java' },
-  { title: 'Introduction to Cyber Security', issuer: 'Simplilearn', colorKey: 'Cyber' },
-  { title: 'Introduction to Generative AI', issuer: 'Simplilearn', colorKey: 'AI' },
   { title: 'COFPS (Certified Offensive & Defensive Python Specialist)', issuer: 'Cyber Security Certification', colorKey: 'COFPS' },
   { title: 'VAPT (Vulnerability Assessment & Penetration Testing)', issuer: 'Cyber Security Certification', colorKey: 'VAPT' },
   { title: 'ICIP (Industry Certified Internship Program)', issuer: 'Professional Certification', colorKey: 'ICIP' },
+  { title: 'Introduction to Cyber Security', issuer: 'Simplilearn', colorKey: 'Cyber' },
+  { title: 'Introduction to Generative AI', issuer: 'Simplilearn', colorKey: 'AI' },
   { title: 'AI Tools Workshop', issuer: 'AI & Technology Workshop', colorKey: 'Workshop' },
+  { title: 'C++ Training', issuer: 'Spoken Tutorial, EduPyramids, SINE, IIT Bombay', colorKey: 'Cpp' },
+  { title: 'Java Training', issuer: 'Spoken Tutorial, EduPyramids, SINE, IIT Bombay', colorKey: 'Java' },
 ];
 
 export default function Education() {
@@ -76,52 +77,57 @@ export default function Education() {
   }, []);
 
   const handleCardHover = (el, enter) => {
-    gsap.to(el, { x: enter ? 6 : 0, borderColor: enter ? '#FBBF24' : '#2A2A2A', duration: 0.3, ease: 'power2.out' });
+    gsap.to(el, { x: enter ? 6 : 0, borderColor: enter ? '#FBBF24' : 'rgba(251,191,36,0.15)', duration: 0.3, ease: 'power2.out' });
   };
   const handleCertHover = (el, enter) => {
-    gsap.to(el, { y: enter ? -5 : 0, borderColor: enter ? '#FBBF24' : '#2A2A2A', duration: 0.3, ease: 'power2.out' });
+    gsap.to(el, { y: enter ? -5 : 0, borderColor: enter ? '#FBBF24' : 'rgba(251,191,36,0.15)', duration: 0.3, ease: 'power2.out' });
   };
 
   const educationData = [
-    { title: 'B.Tech (Bachelor of Technology)', school: 'IPS Academy, Rajendra Nagar, Indore', period: '2024 – Present', status: 'In Progress', statusColor: '#16a34a', desc: 'Pursuing a degree in technology with a focus on computer science and software development. Actively learning programming languages, data structures, and modern technologies.', icon: <AcademicCapIcon /> },
+    { title: 'B.Tech (Bachelor of Technology) in Cybersecurity', school: 'IPS Academy, Institute of Engineering & Science, Indore', period: '2024 – Present', status: 'In Progress', statusColor: '#16a34a', desc: 'Pursuing a degree in Cybersecurity. Actively developing defensive security, SOC investigation, Windows forensics, and network analysis capabilities.', icon: <AcademicCapIcon /> },
     { title: 'Higher Secondary (12th)', school: 'Kendriya Vidyalaya No.2, Indore, MP', period: 'Completed', status: 'Completed', statusColor: '#FBBF24', desc: 'Completed higher secondary education with a focus on Science and Mathematics. Built a strong academic foundation that sparked my interest in technology and problem-solving.', icon: <BookIcon /> },
-    { title: 'Secondary (10th)', school: 'Kendriya Vidyalaya No.2, Indore, MP', period: 'Completed', status: 'Completed', statusColor: '#FBBF24', desc: 'Completed secondary education at Kendriya Vidyalaya with a solid foundation in Science, Mathematics, and English.', icon: <AcademicCapIcon /> },
+    { title: 'Secondary (10th)', school: 'Kendriya Vidyalaya No.2, Indore, MP', period: 'Completed', status: 'Completed', statusColor: '#FBBF24', desc: 'Completed secondary education at Kendriya Vidyalaya with a solid foundation in Science, Mathematics, and English.', icon: <SchoolIcon /> },
   ];
 
   return (
-    <Box ref={sectionRef} id="education" sx={{ py: 8, px: 2, background: '#0A0A0A' }}>
+    <Box ref={sectionRef} id="education" sx={{ py: { xs: 6, lg: 10 }, px: 2, background: 'transparent', position: 'relative' }}>
+      <Box sx={{ position: 'absolute', inset: 0, zIndex: -1, pointerEvents: 'none' }}>
+        <Box sx={{ position: 'absolute', top: '10%', left: '5%', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(251,191,36,0.02) 0%, transparent 70%)', filter: 'blur(80px)' }} />
+        <Box sx={{ position: 'absolute', bottom: '10%', right: '5%', width: 300, height: 300, borderRadius: '50%', background: 'radial-gradient(circle, rgba(139,92,246,0.02) 0%, transparent 70%)', filter: 'blur(80px)' }} />
+      </Box>
+      
       <Container maxWidth="lg">
         <Box ref={headerRef} sx={{ textAlign: 'center', mb: 5, opacity: 0 }}>
           <Typography variant="caption" sx={{ color: '#FBBF24', textTransform: 'uppercase', letterSpacing: 3, fontFamily: "'JetBrains Mono', monospace" }}>Education</Typography>
-          <Typography variant="h2" sx={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: { xs: '2rem', md: '3.2rem' }, letterSpacing: 3 }}>
+          <Typography variant="h2" sx={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: { xs: '2rem', md: '3.2rem' }, letterSpacing: '-0.02em', lineHeight: 1.2 }}>
             Academic{' '}
-            <Box component="span" sx={{ background: 'linear-gradient(135deg, #FBBF24, #F59E0B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>journey</Box>
+            <Box component="span" sx={{ background: 'linear-gradient(135deg, #FBBF24, #F59E0B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>journey</Box>
           </Typography>
         </Box>
 
-        <Grid container spacing={2.5}>
-          <Grid size={{ xs: 12, md: 7 }}>
+        <Grid container spacing={3}>
+          <Grid size={{ xs: 12, lg: 7 }}>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               {educationData.map((edu, i) => (
                 <Card
                   key={edu.title}
                   ref={(el) => (eduCardsRef.current[i] = el)}
-                  sx={{ p: 3, borderLeft: `4px solid ${edu.statusColor}`, opacity: 0, cursor: 'default' }}
+                  sx={{ p: 3, borderLeft: `4px solid ${edu.statusColor}`, opacity: 0, cursor: 'default', background: 'rgba(20,20,20,0.7)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderRadius: 0, border: '1px solid rgba(251,191,36,0.15)', boxShadow: '0 8px 32px rgba(0,0,0,0.4)', transition: 'all 0.3s ease', position: 'relative', overflow: 'hidden', '&::before': { content: '""', position: 'absolute', inset: 0, background: `linear-gradient(135deg, ${edu.statusColor}08, transparent)`, opacity: 0, transition: 'opacity 0.3s ease', pointerEvents: 'none' }, '&:hover::before': { opacity: 1 } }}
                   onMouseEnter={(e) => handleCardHover(e.currentTarget, true)}
                   onMouseLeave={(e) => handleCardHover(e.currentTarget, false)}
                 >
                   <Box sx={{ display: 'flex', gap: 2, alignItems: 'flex-start', mb: 2 }}>
-                    <Box sx={{ width: 48, height: 48, borderRadius: 1, background: 'rgba(251,191,36,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FBBF24' }}>
+                    <Box sx={{ width: 52, height: 52, borderRadius: 0, background: 'rgba(251,191,36,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FBBF24', flexShrink: 0 }}>
                       {edu.icon}
                     </Box>
-                    <Box>
-                      <Typography variant="h6" sx={{ fontSize: '1.1rem' }}>{edu.title}</Typography>
+                    <Box sx={{ flex: 1 }}>
+                      <Typography variant="h6" sx={{ fontSize: '1.1rem', fontFamily: "'Space Grotesk', sans-serif" }}>{edu.title}</Typography>
                       <Typography variant="body2" color="text.secondary">{edu.school}</Typography>
                     </Box>
                   </Box>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.5 }}>
                     <Typography variant="caption" sx={{ fontFamily: "'JetBrains Mono', monospace", color: '#64748B' }}>{edu.period}</Typography>
-                    <Typography variant="caption" sx={{ fontWeight: 600, px: 1, py: 0.25, borderRadius: 50, fontSize: '0.7rem', background: `${edu.statusColor}15`, color: edu.statusColor }}>{edu.status}</Typography>
+                    <Typography variant="caption" sx={{ fontWeight: 600, px: 1.5, py: 0.25, borderRadius: 0, fontSize: '0.7rem', background: `${edu.statusColor}15`, color: edu.statusColor }}>{edu.status}</Typography>
                   </Box>
                   <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>{edu.desc}</Typography>
                 </Card>
@@ -129,10 +135,12 @@ export default function Education() {
             </Box>
           </Grid>
 
-          <Grid size={{ xs: 12, md: 5 }}>
-            <Box ref={certHeaderRef} sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2, color: '#FBBF24', opacity: 0 }}>
-              <TrophyIcon />
-              <Typography variant="h6" sx={{ fontFamily: "'JetBrains Mono', monospace" }}>Certifications</Typography>
+          <Grid size={{ xs: 12, lg: 5 }}>
+            <Box ref={certHeaderRef} sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3, color: '#FBBF24', opacity: 0 }}>
+              <Box sx={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(251,191,36,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <TrophyIcon sx={{ color: '#FBBF24' }} />
+              </Box>
+              <Typography variant="h6" sx={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700 }}>Certifications</Typography>
             </Box>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
               {certifications.map((cert, i) => {
@@ -142,16 +150,16 @@ export default function Education() {
                     key={cert.title}
                     ref={(el) => (certCardsRef.current[i] = el)}
                     variant="outlined"
-                    sx={{ p: 2, display: 'flex', alignItems: 'center', gap: 1.5, borderColor: '#2A2A2A', cursor: 'default', opacity: 0 }}
+                    sx={{ p: 2, display: 'flex', alignItems: 'center', gap: 1.5, borderColor: 'rgba(251,191,36,0.15)', cursor: 'default', opacity: 0, background: 'rgba(20,20,20,0.5)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', borderRadius: 0, transition: 'all 0.3s ease', position: 'relative', overflow: 'hidden', '&::before': { content: '""', position: 'absolute', left: 0, top: 0, bottom: 0, width: 4, background: `linear-gradient(180deg, ${color}, ${color}80)`, opacity: 0, transition: 'opacity 0.3s ease' }, '&:hover::before': { opacity: 1 } }}
                     onMouseEnter={(e) => handleCertHover(e.currentTarget, true)}
                     onMouseLeave={(e) => handleCertHover(e.currentTarget, false)}
                   >
-                    <Box sx={{ width: 40, height: 40, borderRadius: 1, background: `${color}10`, display: 'flex', alignItems: 'center', justifyContent: 'center', color, flexShrink: 0 }}>
+                    <Box sx={{ width: 44, height: 44, borderRadius: 10, background: `${color}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: color, flexShrink: 0 }}>
                       {certIcons[cert.colorKey]}
                     </Box>
-                    <Box>
-                      <Typography variant="body2" fontWeight={600} sx={{ lineHeight: 1.2 }}>{cert.title}</Typography>
-                      <Typography variant="caption" color="text.disabled" sx={{ lineHeight: 1.3 }}>{cert.issuer}</Typography>
+                    <Box sx={{ flex: 1, minWidth: 0 }}>
+                      <Typography variant="body2" fontWeight={600} sx={{ lineHeight: 1.3, color: '#F8FAFC', fontSize: '0.9rem' }}>{cert.title}</Typography>
+                      <Typography variant="caption" color="text.disabled" sx={{ lineHeight: 1.3, fontSize: '0.75rem' }}>{cert.issuer}</Typography>
                     </Box>
                   </Card>
                 );
