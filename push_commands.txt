@@ -1,0 +1,14 @@
+cd "D:\vs code\html\PortFolio page"
+git status
+git remote -v
+git branch --show-current
+git diff --stat HEAD
+git add -A
+git commit -m "Portfolio content and UI updates as of Dec 2026"
+git pull --rebase origin main
+git rebase --abort
+git checkout --ours -- src/components/About.jsx src/components/BatAnimations.jsx src/components/Contact.jsx src/components/Education.jsx src/components/Experience.jsx src/components/Footer.jsx src/components/Hero.jsx src/components/Layout.jsx src/components/Navbar.jsx src/components/Projects.jsx src/components/Skills.jsx src/index.css src/theme.js
+git rm --cached src/components/Projects.css
+git add -A
+git commit -m "Push portfolio updates (ours)"
+git push origin main

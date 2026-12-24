@@ -77,9 +77,8 @@ export default function Contact() {
       formFieldsRef.current.forEach((field, i) => {
         if (!field) return;
         gsap.fromTo(field,
-          { opacity: 0, x: -20, clipPath: 'inset(0 100% 0 0)' },
-          { opacity: 1, x: 0, clipPath: 'inset(0 0% 0 0)', duration: 0.5, delay: 0.3 + i * 0.1, ease: 'power3.out',
-            scrollTrigger: { trigger: formCardRef.current, start: 'top 75%', toggleActions: 'play none none none' } }
+          { opacity: 0, x: -20 },
+          { opacity: 1, x: 0, duration: 0.5, delay: i * 0.1, ease: 'power3.out' }
         );
       });
     }, sectionRef);
@@ -116,7 +115,7 @@ export default function Contact() {
 
         <Grid container spacing={3}>
           <Grid size={{ xs: 12, lg: 5 }}>
-            <Box ref={leftColRef} sx={{ opacity: 0 }}>
+            <Box ref={leftColRef} sx={{ opacity: 1 }}>
               <Typography variant="h6" sx={{ mb: 1, color: '#FBBF24', fontFamily: "'Space Grotesk', sans-serif" }}>Get in touch</Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mb: 4, lineHeight: 1.7 }}>
                 I&apos;m always open to discussing new projects, creative ideas, or opportunities to be part of something exciting.
@@ -191,7 +190,7 @@ export default function Contact() {
                   return (
                     <Form>
                       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
-                        <Box ref={(el) => (formFieldsRef.current[0] = el)} sx={{ opacity: 0 }}>
+                        <Box ref={(el) => (formFieldsRef.current[0] = el)} sx={{ opacity: 1 }}>
                           <Typography variant="body2" fontWeight={600} color="text.secondary" sx={{ mb: 0.75 }}>Name</Typography>
                           <Field
                             name="name" type="text" placeholder="Your name"
@@ -208,7 +207,7 @@ export default function Contact() {
                             <Typography variant="caption" sx={{ color: '#DC2626', mt: 0.5, display: 'block' }}>{errors.name}</Typography>
                           )}
                         </Box>
-                        <Box ref={(el) => (formFieldsRef.current[1] = el)} sx={{ opacity: 0 }}>
+                        <Box ref={(el) => (formFieldsRef.current[1] = el)} sx={{ opacity: 1 }}>
                           <Typography variant="body2" fontWeight={600} color="text.secondary" sx={{ mb: 0.75 }}>Email</Typography>
                           <Field
                             name="email" type="email" placeholder="your@email.com"
@@ -225,7 +224,7 @@ export default function Contact() {
                             <Typography variant="caption" sx={{ color: '#DC2626', mt: 0.5, display: 'block' }}>{errors.email}</Typography>
                           )}
                         </Box>
-                        <Box ref={(el) => (formFieldsRef.current[2] = el)} sx={{ opacity: 0 }}>
+                        <Box ref={(el) => (formFieldsRef.current[2] = el)} sx={{ opacity: 1 }}>
                           <Typography variant="body2" fontWeight={600} color="text.secondary" sx={{ mb: 0.75 }}>Subject</Typography>
                           <Box sx={{ position: 'relative' }}>
                             <Field
@@ -258,7 +257,7 @@ export default function Contact() {
                             <Typography variant="caption" sx={{ color: '#DC2626', mt: 0.5, display: 'block' }}>{errors.subject}</Typography>
                           )}
                         </Box>
-                        <Box ref={(el) => (formFieldsRef.current[3] = el)} sx={{ opacity: 0 }}>
+                        <Box ref={(el) => (formFieldsRef.current[3] = el)} sx={{ opacity: 1 }}>
                           <Typography variant="body2" fontWeight={600} color="text.secondary" sx={{ mb: 0.75 }}>Message</Typography>
                           <Field
                             name="message" placeholder="Tell me about your project or idea..." as="textarea" rows={4}
@@ -277,7 +276,7 @@ export default function Contact() {
                         </Box>
                         <Box
                           ref={(el) => (formFieldsRef.current[4] = el)}
-                          sx={{ opacity: 0 }}
+                          sx={{ opacity: 1 }}
                           onMouseEnter={(e) => handleBtnHover(e.currentTarget, true)}
                           onMouseLeave={(e) => handleBtnHover(e.currentTarget, false)}
                         >

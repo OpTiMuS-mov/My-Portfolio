@@ -42,7 +42,7 @@ const projects = [
     category: 'Content Creation',
   },
   {
-    id: 3,
+    id: 4,
     title: 'Netryx Club Reveal',
     description: 'A high-energy reveal video unveiling the Netryx Club identity, building hype and excitement among the student community at IPS Academy.',
     tech: ['Event Production', 'Video Editing'],
@@ -98,7 +98,7 @@ const projects = [
   },
 ];
 
-const categories = ['All', 'Cybersecurity', 'Content Creation', 'Python', 'Web', 'IoT', 'Other'];
+const categories = ['All', 'Cybersecurity', 'Content Creation'];
 
 function ProjectCard({ project, index, isVisible }) {
   const cardRef = useRef(null);
