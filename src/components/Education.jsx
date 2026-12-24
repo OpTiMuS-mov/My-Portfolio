@@ -13,6 +13,7 @@ import PsychologyIcon from '@mui/icons-material/Psychology';
 import ChatIcon from '@mui/icons-material/Chat';
 import BuildIcon from '@mui/icons-material/Build';
 import SchoolIcon from '@mui/icons-material/School';
+import CredlyBadge from './CredlyBadge';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,7 +31,7 @@ const certifications = [
   { title: 'COFPS (Certified Offensive & Defensive Python Specialist)', issuer: 'Cyber Security Certification', colorKey: 'COFPS' },
   { title: 'VAPT (Vulnerability Assessment & Penetration Testing)', issuer: 'Cyber Security Certification', colorKey: 'VAPT' },
   { title: 'ICIP (Industry Certified Internship Program)', issuer: 'Professional Certification', colorKey: 'ICIP' },
-  { title: 'Introduction to Cyber Security', issuer: 'Simplilearn', colorKey: 'Cyber' },
+  { title: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy (Credly)', colorKey: 'Cyber' },
   { title: 'Introduction to Generative AI', issuer: 'Simplilearn', colorKey: 'AI' },
   { title: 'AI Tools Workshop', issuer: 'AI & Technology Workshop', colorKey: 'Workshop' },
   { title: 'C++ Training', issuer: 'Spoken Tutorial, EduPyramids, SINE, IIT Bombay', colorKey: 'Cpp' },
@@ -164,6 +165,9 @@ export default function Education() {
                   </Card>
                 );
               })}
+            </Box>
+            <Box sx={{ mt: 3 }}>
+              <CredlyBadge />
             </Box>
           </Grid>
         </Grid>
