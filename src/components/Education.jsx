@@ -32,6 +32,7 @@ const certifications = [
   { title: 'VAPT (Vulnerability Assessment & Penetration Testing)', issuer: 'Cyber Security Certification', colorKey: 'VAPT' },
   { title: 'ICIP (Industry Certified Internship Program)', issuer: 'Professional Certification', colorKey: 'ICIP' },
   { title: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy (Credly)', colorKey: 'Cyber' },
+  { title: 'Networking Basics', issuer: 'Cisco Networking Academy (Credly)', colorKey: 'Cyber' },
   { title: 'Introduction to Generative AI', issuer: 'Simplilearn', colorKey: 'AI' },
   { title: 'AI Tools Workshop', issuer: 'AI & Technology Workshop', colorKey: 'Workshop' },
   { title: 'C++ Training', issuer: 'Spoken Tutorial, EduPyramids, SINE, IIT Bombay', colorKey: 'Cpp' },
@@ -133,8 +134,9 @@ export default function Education() {
                   <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>{edu.desc}</Typography>
                 </Card>
               ))}
-              <Box sx={{ mt: 3, display: 'flex', justifyContent: 'center' }}>
-                <CredlyBadge />
+              <Box sx={{ mt: 3, display: 'flex', justifyContent: 'flex-start', gap: 2, flexWrap: 'wrap' }}>
+                <CredlyBadge badgeId="d7e5178c-7592-46cb-bd12-98a112a702d6" />
+                <CredlyBadge badgeId="c0793207-ee30-4aff-8155-f1013db0e120" />
               </Box>
             </Box>
           </Grid>
