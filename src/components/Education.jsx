@@ -179,6 +179,7 @@ export default function Education() {
                 <a href="https://labs.hackthebox.com/achievement/challenge/3656184/646" target="_blank" rel="noreferrer"><img src="https://htb-mp-prod-public-storage.s3.eu-central-1.amazonaws.com/challenge_categories/e4da3b7fbbce2345d7772b0674a318d5.svg" alt="Flag Command" width="80" height="80" style={{ borderRadius: 0 }} /></a>
                 <a href="https://labs.hackthebox.com/achievement/challenge/3656184/806" target="_blank" rel="noreferrer"><img src="https://htb-mp-prod-public-storage.s3.eu-central-1.amazonaws.com/challenge_categories/c4ca4238a0b923820dcc509a6f75849b.svg" alt="SpookyPass" width="80" height="80" style={{ borderRadius: 0 }} /></a>
                 <a href="https://labs.hackthebox.com/achievement/sherlock/3656184/1971" target="_blank" rel="noreferrer"><img src="https://cdn.services-k8s.prod.aws.htb.systems/content/sherlocks/avatar/a367ab69-dd1c-461a-9c81-2aae76c2bb5b-1796656528.png" alt="FortySeven-2" width="80" height="80" style={{ borderRadius: 0 }} /></a>
+                <a href="https://academy.hackthebox.com/achievement/badge/9dd58dc9-ffae-11f1-8591-0affe7dfeb45" target="_blank" rel="noreferrer"><img src="https://static.hackthebox.com/academy/badges/crawl-walk-run.png" alt="Crawl, Walk, Run" width="80" height="80" style={{ borderRadius: 0 }} /></a>
               </Box>
             </Box>
 
