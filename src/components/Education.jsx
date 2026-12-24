@@ -133,6 +133,9 @@ export default function Education() {
                   <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>{edu.desc}</Typography>
                 </Card>
               ))}
+              <Box sx={{ mt: 3, display: 'flex', justifyContent: 'center' }}>
+                <CredlyBadge />
+              </Box>
             </Box>
           </Grid>
 
@@ -165,9 +168,6 @@ export default function Education() {
                   </Card>
                 );
               })}
-            </Box>
-            <Box sx={{ mt: 3 }}>
-              <CredlyBadge />
             </Box>
           </Grid>
         </Grid>

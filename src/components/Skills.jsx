@@ -11,6 +11,45 @@ import BugReportIcon from '@mui/icons-material/BugReport';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const skillIcons = {
+  'Cybersecurity Fundamentals': '🛡️',
+  'Penetration Testing (VAPT)': '🎯',
+  'Network Security': '🌐',
+  'OSINT': '🔍',
+  'Threat Analysis': '⚠️',
+  'Security Auditing': '📋',
+  'Kali Linux': '🐧',
+  'Wireshark': '📡',
+  'Burp Suite': '⚔️',
+  'Nmap': '🛰️',
+  'Metasploit': '💥',
+  'VirusTotal API': '🔗',
+  'Python': '🐍',
+  'Java': '☕',
+  'C++': '⚙️',
+  'JavaScript/TypeScript': '📜',
+  'SQL': '🗄️',
+  'Bash/Shell': '💻',
+  'Git & GitHub': '🌿',
+  'VS Code': '📝',
+  'Docker': '🐳',
+  'Linux Administration': '🐧',
+  'CI/CD': '🔄',
+  'REST APIs': '🔌',
+  'TCP/IP & Network Protocols': '📡',
+  'Linux (Kali, Ubuntu)': '🐧',
+  'Windows Internals': '🪟',
+  'DNS & HTTP/HTTPS': '🌐',
+  'Firewall Configuration': '🧱',
+  'Virtualization': '☁️',
+  'OWASP Top 10': '📋',
+  'MITRE ATT&CK': '🎯',
+  'NIST Cybersecurity Framework': '📐',
+  'Secure Code Review': '🔍',
+  'Incident Response': '🚨',
+  'Malware Analysis Basics': '🦠',
+};
+
 const categories = [
   {
     title: 'Cybersecurity',
@@ -208,7 +247,7 @@ export default function Skills() {
                       onMouseEnter={(e) => handleTileHover(e.currentTarget, true, cat.color)}
                       onMouseLeave={(e) => handleTileHover(e.currentTarget, false, cat.color)}
                     >
-                      <Box sx={{ width: 10, height: 10, borderRadius: '50%', background: cat.color, mb: 1.5, mx: 'auto', display: 'block' }} />
+                      <Typography variant="h4" sx={{ mb: 1, fontSize: '2.5rem', lineHeight: 1 }}>{skillIcons[skill.name] || '●'}</Typography>
                       <Typography variant="body2" fontWeight={600} sx={{ mb: 1.5, color: '#F8FAFC', fontSize: '0.95rem' }}>{skill.name}</Typography>
                       <SkillBar color={cat.color} level={skill.level} />
                     </Card>
