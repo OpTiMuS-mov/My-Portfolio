@@ -31,7 +31,9 @@ const certifications = [
   { title: 'COFPS (Certified Offensive & Defensive Python Specialist)', issuer: 'Cyber Security Certification', colorKey: 'COFPS' },
   { title: 'VAPT (Vulnerability Assessment & Penetration Testing)', issuer: 'Cyber Security Certification', colorKey: 'VAPT' },
   { title: 'ICIP (Industry Certified Internship Program)', issuer: 'Professional Certification', colorKey: 'ICIP' },
-  { title: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy (Credly)', colorKey: 'Cyber' },
+  { title: 'Splunk Engineer', issuer: "Let's Defend", colorKey: 'Cyber' },
+  { title: 'Incident Management', issuer: "Let's Defend", colorKey: 'Cyber' },
+  { title: 'MSHTML Analyzer', issuer: "Let's Defend", colorKey: 'Cyber' },
   { title: 'Networking Basics', issuer: 'Cisco Networking Academy (Credly)', colorKey: 'Cyber' },
   { title: 'Introduction to Generative AI', issuer: 'Simplilearn', colorKey: 'AI' },
   { title: 'AI Tools Workshop', issuer: 'AI & Technology Workshop', colorKey: 'Workshop' },
@@ -170,6 +172,16 @@ export default function Education() {
                   </Card>
                 );
               })}
+
+            <Box sx={{ mt: 3 }}>
+              <Typography variant="h6" sx={{ color: "#FBBF24", mb: 1.5, fontFamily: "'Space Grotesk', sans-serif" }}>Hack The Box</Typography>
+              <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+                <a href="https://labs.hackthebox.com/achievement/challenge/3656184/646" target="_blank" rel="noreferrer"><img src="https://htb-mp-prod-public-storage.s3.eu-central-1.amazonaws.com/challenge_categories/e4da3b7fbbce2345d7772b0674a318d5.svg" alt="Flag Command" width="80" height="80" style={{ borderRadius: 0 }} /></a>
+                <a href="https://labs.hackthebox.com/achievement/challenge/3656184/806" target="_blank" rel="noreferrer"><img src="https://htb-mp-prod-public-storage.s3.eu-central-1.amazonaws.com/challenge_categories/c4ca4238a0b923820dcc509a6f75849b.svg" alt="SpookyPass" width="80" height="80" style={{ borderRadius: 0 }} /></a>
+                <a href="https://labs.hackthebox.com/achievement/sherlock/3656184/1971" target="_blank" rel="noreferrer"><img src="https://cdn.services-k8s.prod.aws.htb.systems/content/sherlocks/avatar/a367ab69-dd1c-461a-9c81-2aae76c2bb5b-1796656528.png" alt="FortySeven-2" width="80" height="80" style={{ borderRadius: 0 }} /></a>
+              </Box>
+            </Box>
+
             </Box>
           </Grid>
         </Grid>
