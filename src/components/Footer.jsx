@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Box, Typography, Container, IconButton } from '@mui/material';
@@ -13,6 +13,13 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Footer() {
   const footerRef = useRef(null);
   const contentRef = useRef(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 300);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -87,18 +94,34 @@ export default function Footer() {
             <Typography variant="body2" color="text.disabled" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
               Made with <FavoriteBorderIcon sx={{ color: '#DC2626', fontSize: 14 }} /> by Avinash Kotarya
             </Typography>
-            <IconButton
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              size="small" sx={socialBtnSx}
-              onMouseEnter={(e) => handleBtnHover(e.currentTarget, true)}
-              onMouseLeave={(e) => handleBtnHover(e.currentTarget, false)}
-              aria-label="Back to top"
-            >
-              <KeyboardArrowUpIcon fontSize="small" />
-            </IconButton>
           </Box>
         </Box>
       </Container>
+
+      {/* Fixed scroll-to-top button at bottom-right corner */}
+      {scrolled && (
+        <IconButton
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          size="small"
+          sx={{
+            position: 'fixed',
+            bottom: 24,
+            right: 24,
+            zIndex: 1000,
+            ...socialBtnSx,
+            '&:hover': {
+              borderColor: '#FBBF24',
+              color: '#FBBF24',
+              background: 'rgba(251,191,36,0.1)',
+              transform: 'translateY(-4px) scale(1.1)',
+              boxShadow: '0 8px 24px rgba(251,191,36,0.2)',
+            },
+          }}
+          aria-label="Back to top"
+        >
+          <KeyboardArrowUpIcon fontSize="small" />
+        </IconButton>
+      )}
     </footer>
   );
 }
