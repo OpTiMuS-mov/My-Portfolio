@@ -270,7 +270,7 @@ export default function Hero() {
             <Box
               className="hero-scroll"
               sx={{
-                opacity: 0, position: 'absolute', bottom: 40, left: { xs: '50%', lg: '0' }, transform: { xs: 'translateX(-50%)', lg: 'none' },
+                opacity: 0, position: 'absolute', bottom: 40, left: '50%', transform: 'translateX(-50%)',
                 color: '#64748B',
                 animation: 'bounce 2.5s ease-in-out infinite',
                 '@keyframes bounce': { '0%, 100%': { transform: 'translateX(-50%) translateY(0)' }, '50%': { transform: 'translateX(-50%) translateY(12px)' } },
@@ -279,7 +279,16 @@ export default function Hero() {
                 alignItems: 'center',
                 gap: 0.5,
                 cursor: 'pointer',
+                zIndex: 10,
                 '&:hover': { color: '#FBBF24' },
+              }}
+              onClick={() => {
+                const el = document.getElementById('about');
+                if (el) {
+                  el.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+                }
               }}
             >
               <Typography variant="caption" sx={{ fontFamily: "'JetBrains Mono', monospace", letterSpacing: 2 }}>Scroll</Typography>
