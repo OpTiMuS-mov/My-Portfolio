@@ -256,6 +256,72 @@ export default function Education() {
                 <CredlyBadge badgeId="d7e5178c-7592-46cb-bd12-98a112a702d6" />
                 <CredlyBadge badgeId="c0793207-ee30-4aff-8155-f1013db0e120" />
               </Box>
+
+              {/* Hack The Box — profile link, Challenge & Sherlock, and all 21 academy badges */}
+              <Box sx={{ mt: 3 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
+                  <Box
+                    sx={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: 6,
+                      background: 'rgba(159,239,0,0.1)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      border: '1px solid rgba(159,239,0,0.2)',
+                    }}
+                  >
+                    <TrophyIcon sx={{ color: '#9FEF00', fontSize: 20 }} />
+                  </Box>
+                  <Typography variant="h6" sx={{ color: '#FBBF24', fontFamily: "'Space Grotesk', sans-serif" }}>
+                    Hack The Box
+                  </Typography>
+                </Box>
+
+                <Box sx={{ mb: 2 }}>
+                  <a
+                    href="https://app.hackthebox.com/profile/019ef411-c496-71f3-8a32-ab1fd8594989"
+                    target="_blank"
+                    rel="noreferrer"
+                    sx={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 1,
+                      color: '#9FEF00',
+                      textDecoration: 'none',
+                      fontFamily: "'JetBrains Mono', monospace",
+                      fontSize: '0.8rem',
+                      fontWeight: 600,
+                      '&:hover': { color: '#FBBF24' },
+                    }}
+                  >
+                    View HTB Profile
+                  </a>
+                </Box>
+
+                {/* Challenge & Sherlock achievements — kept separate from academy badges */}
+                <Typography variant="caption" sx={{ color: 'text.secondary', mb: 1, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: 1 }}>
+                  Challenge & Sherlock
+                </Typography>
+                <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', mb: 3 }}>
+                  <a href="https://labs.hackthebox.com/achievement/challenge/3656184/646" target="_blank" rel="noreferrer"><img src="https://htb-mp-prod-public-storage.s3.eu-central-1.amazonaws.com/challenge_categories/e4da3b7fbbce2345d7772b0674a318d5.svg" alt="Flag Command" width="80" height="80" style={{ borderRadius: 0 }} /></a>
+                  <a href="https://labs.hackthebox.com/achievement/challenge/3656184/806" target="_blank" rel="noreferrer"><img src="https://htb-mp-prod-public-storage.s3.eu-central-1.amazonaws.com/challenge_categories/c4ca4238a0b923820dcc509a6f75849b.svg" alt="SpookyPass" width="80" height="80" style={{ borderRadius: 0 }} /></a>
+                  <a href="https://labs.hackthebox.com/achievement/sherlock/3656184/1971" target="_blank" rel="noreferrer"><img src="https://cdn.services-k8s.prod.aws.htb.systems/content/sherlocks/avatar/a367ab69-dd1c-461a-9c81-2aae76c2bb5b-1796656528.png" alt="FortySeven-2" width="80" height="80" style={{ borderRadius: 0 }} /></a>
+                </Box>
+
+                {/* HTB Academy badges — all 21 earned badges */}
+                <Typography variant="caption" sx={{ color: 'text.secondary', mb: 1, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: 1 }}>
+                  HTB Academy Badges
+                </Typography>
+                <Grid container spacing={2}>
+                  {htbBadges.map((badge) => (
+                    <Grid item key={badge.name} xs={6} sm={4} md={3} lg={2}>
+                      <HtbBadge name={badge.name} slug={badge.slug} href="https://app.hackthebox.com/profile/019ef411-c496-71f3-8a32-ab1fd8594989" />
+                    </Grid>
+                  ))}
+                </Grid>
+              </Box>
             </Box>
           </Grid>
 
@@ -288,72 +354,6 @@ export default function Education() {
                   </Card>
                 );
               })}
-
-            <Box sx={{ mt: 3 }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
-                <Box
-                  sx={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: 6,
-                    background: 'rgba(159,239,0,0.1)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    border: '1px solid rgba(159,239,0,0.2)',
-                  }}
-                >
-                  <TrophyIcon sx={{ color: '#9FEF00', fontSize: 20 }} />
-                </Box>
-                <Typography variant="h6" sx={{ color: '#FBBF24', fontFamily: "'Space Grotesk', sans-serif" }}>
-                  Hack The Box
-                </Typography>
-              </Box>
-
-              <Box sx={{ mb: 2 }}>
-                <a
-                  href="https://app.hackthebox.com/profile/019ef411-c496-71f3-8a32-ab1fd8594989"
-                  target="_blank"
-                  rel="noreferrer"
-                  sx={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 1,
-                    color: '#9FEF00',
-                    textDecoration: 'none',
-                    fontFamily: "'JetBrains Mono', monospace",
-                    fontSize: '0.8rem',
-                    fontWeight: 600,
-                    '&:hover': { color: '#FBBF24' },
-                  }}
-                >
-                  View HTB Profile
-                </a>
-              </Box>
-
-              {/* Challenge & Sherlock achievements — kept separate from academy badges */}
-              <Typography variant="caption" sx={{ color: 'text.secondary', mb: 1, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: 1 }}>
-                Challenge & Sherlock
-              </Typography>
-              <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', mb: 3 }}>
-                <a href="https://labs.hackthebox.com/achievement/challenge/3656184/646" target="_blank" rel="noreferrer"><img src="https://htb-mp-prod-public-storage.s3.eu-central-1.amazonaws.com/challenge_categories/e4da3b7fbbce2345d7772b0674a318d5.svg" alt="Flag Command" width="80" height="80" style={{ borderRadius: 0 }} /></a>
-                <a href="https://labs.hackthebox.com/achievement/challenge/3656184/806" target="_blank" rel="noreferrer"><img src="https://htb-mp-prod-public-storage.s3.eu-central-1.amazonaws.com/challenge_categories/c4ca4238a0b923820dcc509a6f75849b.svg" alt="SpookyPass" width="80" height="80" style={{ borderRadius: 0 }} /></a>
-                <a href="https://labs.hackthebox.com/achievement/sherlock/3656184/1971" target="_blank" rel="noreferrer"><img src="https://cdn.services-k8s.prod.aws.htb.systems/content/sherlocks/avatar/a367ab69-dd1c-461a-9c81-2aae76c2bb5b-1796656528.png" alt="FortySeven-2" width="80" height="80" style={{ borderRadius: 0 }} /></a>
-              </Box>
-
-              {/* HTB Academy badges — all 21 earned badges */}
-              <Typography variant="caption" sx={{ color: 'text.secondary', mb: 1, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: 1 }}>
-                HTB Academy Badges
-              </Typography>
-              <Grid container spacing={2}>
-                {htbBadges.map((badge) => (
-                  <Grid item key={badge.name} xs={6} sm={4} md={3} lg={2}>
-                    <HtbBadge name={badge.name} slug={badge.slug} href="https://app.hackthebox.com/profile/019ef411-c496-71f3-8a32-ab1fd8594989" />
-                  </Grid>
-                ))}
-              </Grid>
-            </Box>
-
             </Box>
           </Grid>
         </Grid>
