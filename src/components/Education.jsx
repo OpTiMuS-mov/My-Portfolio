@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Box, Typography, Container, Card, Grid } from '@mui/material';
@@ -40,6 +40,122 @@ const certifications = [
   { title: 'C++ Training', issuer: 'Spoken Tutorial, EduPyramids, SINE, IIT Bombay', colorKey: 'Cpp' },
   { title: 'Java Training', issuer: 'Spoken Tutorial, EduPyramids, SINE, IIT Bombay', colorKey: 'Java' },
 ];
+
+// HTB Academy badges earned (badge name -> official HTB badge artwork slug).
+// Artwork is served from HTB's own academy badge CDN; a graceful fallback is
+// rendered if an image fails to load, so no broken image link ever shows.
+const htbBadges = [
+  { name: 'Academician', slug: 'academician' },
+  { name: 'Crawl, Walk, Run', slug: 'crawl-walk-run' },
+  { name: 'Lab Builder', slug: 'lab-builder' },
+  { name: 'Malware Engineer', slug: 'malware-engineer' },
+  { name: 'Intel Hunter', slug: 'intel-hunter' },
+  { name: 'Force Watcher', slug: 'force-watcher' },
+  { name: 'Livebreaker', slug: 'livebreaker' },
+  { name: 'File Slayer', slug: 'file-slayer' },
+  { name: 'Core Analyzer', slug: 'core-analyzer' },
+  { name: 'Log Tracker', slug: 'log-tracker' },
+  { name: 'Hook Breaker', slug: 'hook-breaker' },
+  { name: 'Shield Architect', slug: 'shield-architect' },
+  { name: 'SIEM Neophyte', slug: 'siem-neophyte' },
+  { name: 'SOC Initiate', slug: 'soc-initiate' },
+  { name: 'Data Ranger', slug: 'data-ranger' },
+  { name: 'VT Scout', slug: 'vt-scout' },
+  { name: 'Response Conductor', slug: 'response-conductor' },
+  { name: 'Triage Pathfinder', slug: 'triage-pathfinder' },
+  { name: 'IM Novice', slug: 'im-novice' },
+  { name: 'Corporate Guardian', slug: 'corporate-guardian' },
+  { name: 'Alert Seeker', slug: 'alert-seeker' },
+];
+
+const HTB_BADGE_URL = (slug) => `https://static.hackthebox.com/academy/badges/${slug}.png`;
+
+function HtbBadge({ name, slug, href }) {
+  const [broken, setBroken] = useState(false);
+  const imageUrl = HTB_BADGE_URL(slug);
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      sx={{ textDecoration: 'none', display: 'contents' }}
+    >
+      <Card
+        sx={{
+          p: 1.5,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 1,
+          borderColor: 'rgba(159,239,0,0.25)',
+          background: 'rgba(20,20,20,0.6)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+          borderRadius: 0,
+          transition: 'all 0.3s ease',
+          '&:hover': { borderColor: '#9FEF00', transform: 'translateY(-2px)' },
+        }}
+      >
+        <Box
+          sx={{
+            width: 64,
+            height: 64,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'rgba(159,239,0,0.1)',
+            border: `1px solid ${broken ? 'rgba(251,191,36,0.25)' : 'rgba(159,239,0,0.25)'}`,
+            flexShrink: 0,
+          }}
+        >
+          {!broken && (
+            <img
+              src={imageUrl}
+              alt={name}
+              width="64"
+              height="64"
+              style={{ borderRadius: 0, display: 'block' }}
+              onError={() => setBroken(true)}
+            />
+          )}
+          {broken && (
+            <Box
+              sx={{
+                width: 30,
+                height: 30,
+                borderRadius: 0,
+                background: '#9FEF00',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Typography
+                variant="caption"
+                sx={{ color: '#000', fontWeight: 700, fontSize: '0.65rem', textTransform: 'uppercase' }}
+              >
+                {name.charAt(0)}
+              </Typography>
+            </Box>
+          )}
+        </Box>
+        <Typography
+          variant="caption"
+          sx={{
+            fontWeight: 600,
+            color: '#F8FAFC',
+            fontSize: '0.75rem',
+            textAlign: 'center',
+            lineHeight: 1.3,
+            mt: 0.5,
+          }}
+        >
+          {name}
+        </Typography>
+      </Card>
+    </a>
+  );
+}
 
 export default function Education() {
   const sectionRef = useRef(null);
@@ -174,13 +290,68 @@ export default function Education() {
               })}
 
             <Box sx={{ mt: 3 }}>
-              <Typography variant="h6" sx={{ color: "#FBBF24", mb: 1.5, fontFamily: "'Space Grotesk', sans-serif" }}>Hack The Box</Typography>
-              <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
+                <Box
+                  sx={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: 6,
+                    background: 'rgba(159,239,0,0.1)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    border: '1px solid rgba(159,239,0,0.2)',
+                  }}
+                >
+                  <TrophyIcon sx={{ color: '#9FEF00', fontSize: 20 }} />
+                </Box>
+                <Typography variant="h6" sx={{ color: '#FBBF24', fontFamily: "'Space Grotesk', sans-serif" }}>
+                  Hack The Box
+                </Typography>
+              </Box>
+
+              <Box sx={{ mb: 2 }}>
+                <a
+                  href="https://app.hackthebox.com/profile/019ef411-c496-71f3-8a32-ab1fd8594989"
+                  target="_blank"
+                  rel="noreferrer"
+                  sx={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 1,
+                    color: '#9FEF00',
+                    textDecoration: 'none',
+                    fontFamily: "'JetBrains Mono', monospace",
+                    fontSize: '0.8rem',
+                    fontWeight: 600,
+                    '&:hover': { color: '#FBBF24' },
+                  }}
+                >
+                  View HTB Profile
+                </a>
+              </Box>
+
+              {/* Challenge & Sherlock achievements — kept separate from academy badges */}
+              <Typography variant="caption" sx={{ color: 'text.secondary', mb: 1, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: 1 }}>
+                Challenge & Sherlock
+              </Typography>
+              <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', mb: 3 }}>
                 <a href="https://labs.hackthebox.com/achievement/challenge/3656184/646" target="_blank" rel="noreferrer"><img src="https://htb-mp-prod-public-storage.s3.eu-central-1.amazonaws.com/challenge_categories/e4da3b7fbbce2345d7772b0674a318d5.svg" alt="Flag Command" width="80" height="80" style={{ borderRadius: 0 }} /></a>
                 <a href="https://labs.hackthebox.com/achievement/challenge/3656184/806" target="_blank" rel="noreferrer"><img src="https://htb-mp-prod-public-storage.s3.eu-central-1.amazonaws.com/challenge_categories/c4ca4238a0b923820dcc509a6f75849b.svg" alt="SpookyPass" width="80" height="80" style={{ borderRadius: 0 }} /></a>
                 <a href="https://labs.hackthebox.com/achievement/sherlock/3656184/1971" target="_blank" rel="noreferrer"><img src="https://cdn.services-k8s.prod.aws.htb.systems/content/sherlocks/avatar/a367ab69-dd1c-461a-9c81-2aae76c2bb5b-1796656528.png" alt="FortySeven-2" width="80" height="80" style={{ borderRadius: 0 }} /></a>
-                <a href="https://academy.hackthebox.com/achievement/badge/9dd58dc9-ffae-11f1-8591-0affe7dfeb45" target="_blank" rel="noreferrer"><img src="https://static.hackthebox.com/academy/badges/crawl-walk-run.png" alt="Crawl, Walk, Run" width="80" height="80" style={{ borderRadius: 0 }} /></a>
               </Box>
+
+              {/* HTB Academy badges — all 21 earned badges */}
+              <Typography variant="caption" sx={{ color: 'text.secondary', mb: 1, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: 1 }}>
+                HTB Academy Badges
+              </Typography>
+              <Grid container spacing={2}>
+                {htbBadges.map((badge) => (
+                  <Grid item key={badge.name} xs={6} sm={4} md={3} lg={2}>
+                    <HtbBadge name={badge.name} slug={badge.slug} href="https://app.hackthebox.com/profile/019ef411-c496-71f3-8a32-ab1fd8594989" />
+                  </Grid>
+                ))}
+              </Grid>
             </Box>
 
             </Box>
