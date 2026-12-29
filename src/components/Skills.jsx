@@ -131,7 +131,11 @@ const categories = [
   },
 ];
 
-function SkillBar({ color, level }) {
+function SkillBar({ color, level, name }) {
+  // Unique animation name per skill so each bar fills to its own level.
+  // A shared '@keyframes skillBarFill' name caused every bar to resolve to the
+  // last-defined keyframe (50%), leaving all bars stuck at half.
+  const animName = `skillBarFill-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   return (
     <Box sx={{ mb: 1.5 }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
@@ -155,8 +159,8 @@ function SkillBar({ color, level }) {
             background: `linear-gradient(90deg, ${color}, ${color}dd)`,
             boxShadow: `0 0 8px ${color}40`,
             transformOrigin: 'left',
-            animation: 'skillBarFill 1s ease-out forwards',
-            '@keyframes skillBarFill': {
+            animation: `${animName} 1s ease-out forwards`,
+            [`@keyframes ${animName}`]: {
               from: { width: 0 },
               to: { width: `${level}%` },
             },
@@ -249,7 +253,7 @@ export default function Skills() {
                     >
                       <Typography variant="h4" sx={{ mb: 1, fontSize: '2.5rem', lineHeight: 1 }}>{skillIcons[skill.name] || '●'}</Typography>
                       <Typography variant="body2" fontWeight={600} sx={{ mb: 1.5, color: '#F8FAFC', fontSize: '0.95rem' }}>{skill.name}</Typography>
-                      <SkillBar color={cat.color} level={skill.level} />
+                      <SkillBar color={cat.color} level={skill.level} name={skill.name} />
                     </Card>
                   </Grid>
                 ))}
