@@ -308,6 +308,53 @@ export default function Education() {
                   <a href="https://labs.hackthebox.com/achievement/challenge/3656184/646" target="_blank" rel="noreferrer"><img src="https://htb-mp-prod-public-storage.s3.eu-central-1.amazonaws.com/challenge_categories/e4da3b7fbbce2345d7772b0674a318d5.svg" alt="Flag Command" width="80" height="80" style={{ borderRadius: 0 }} /></a>
                   <a href="https://labs.hackthebox.com/achievement/challenge/3656184/806" target="_blank" rel="noreferrer"><img src="https://htb-mp-prod-public-storage.s3.eu-central-1.amazonaws.com/challenge_categories/c4ca4238a0b923820dcc509a6f75849b.svg" alt="SpookyPass" width="80" height="80" style={{ borderRadius: 0 }} /></a>
                   <a href="https://labs.hackthebox.com/achievement/sherlock/3656184/1971" target="_blank" rel="noreferrer"><img src="https://cdn.services-k8s.prod.aws.htb.systems/content/sherlocks/avatar/a367ab69-dd1c-461a-9c81-2aae76c2bb5b-1796656528.png" alt="FortySeven-2" width="80" height="80" style={{ borderRadius: 0 }} /></a>
+                  {/* Logjammer — HTB Sherlock (Blue Team / SOC Investigation) */}
+                  <a
+                    href="https://github.com/OpTiMuS-mov/SOC-Investigation-Reports/tree/main/Windows-Investigations/Logjammer"
+                    target="_blank"
+                    rel="noreferrer"
+                    sx={{ textDecoration: 'none', display: 'contents' }}
+                  >
+                    <Card
+                      sx={{
+                        p: 1.5,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        gap: 1,
+                        borderColor: 'rgba(159,239,0,0.25)',
+                        background: 'rgba(20,20,20,0.6)',
+                        backdropFilter: 'blur(12px)',
+                        WebkitBackdropFilter: 'blur(12px)',
+                        borderRadius: 0,
+                        width: 80,
+                        flexShrink: 0,
+                        transition: 'all 0.3s ease',
+                        '&:hover': { borderColor: '#9FEF00', transform: 'translateY(-2px)' },
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          width: 48,
+                          height: 48,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          background: 'rgba(159,239,0,0.1)',
+                          border: '1px solid rgba(159,239,0,0.25)',
+                          flexShrink: 0,
+                        }}
+                      >
+                        <TrophyIcon sx={{ color: '#9FEF00', fontSize: 24 }} />
+                      </Box>
+                      <Typography variant="caption" sx={{ fontWeight: 600, color: '#F8FAFC', fontSize: '0.65rem', textAlign: 'center', lineHeight: 1.3, mt: 0.5 }}>
+                        Logjammer
+                      </Typography>
+                      <Typography variant="caption" sx={{ color: '#9FEF00', fontSize: '0.6rem', textAlign: 'center', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+                        Sherlock • Completed
+                      </Typography>
+                    </Card>
+                  </a>
                 </Box>
 
                 {/* HTB Academy badges — all 21 earned badges */}

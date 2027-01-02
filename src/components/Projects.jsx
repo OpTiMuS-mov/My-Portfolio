@@ -22,7 +22,7 @@ const projects = [
   {
     id: 2,
     title: 'SOC Investigation Reports',
-    description: 'Ongoing collection of documented cybersecurity investigations: Brutus (Linux SSH brute-force log analysis), Assistant (Windows PCA artefact analysis), CincoDeTiburon (PCAPNG network traffic analysis). Evidence-based, conservative ATT&CK mapping.',
+    description: 'Ongoing collection of documented cybersecurity investigations: Brutus (Linux SSH brute-force log analysis), Assistant (Windows PCA artefact analysis), CincoDeTiburon (PCAPNG network traffic analysis), Logjammer (Windows event-log DFIR). Evidence-based, conservative ATT&CK mapping.',
     tech: ['Linux', 'Windows Forensics', 'PCAP', 'MITRE ATT&CK'],
     color: '#DC2626',
     github: 'https://github.com/OpTiMuS-mov/SOC-Investigation-Reports',
